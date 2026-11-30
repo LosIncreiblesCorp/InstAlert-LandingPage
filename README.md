@@ -157,7 +157,7 @@ const siteConfig = {
   },
   defaultLanguage: "en",
   videos: {
-    product: "https://www.youtube.com/watch?v=nV40EGPt8Aw",
+    product: "https://www.youtube.com/watch?v=opwAZTobsz8",
     team: "https://www.youtube.com/watch?v=ZMhPKBR7EF0",
   },
 };
@@ -234,7 +234,7 @@ Para agregar texto traducible, utilizar un elemento que contenga el texto que de
 
 ## Videos y recursos
 
-- [Video del producto](https://www.youtube.com/watch?v=nV40EGPt8Aw).
+- [Video del producto](https://youtu.be/opwAZTobsz8?si=NsaZCbksKU9udiiB).
 - [Video del equipo](https://www.youtube.com/watch?v=ZMhPKBR7EF0).
 - [Centro de ayuda](docs/help-center.pdf).
 - [Política de privacidad](docs/privacy-policy.pdf).

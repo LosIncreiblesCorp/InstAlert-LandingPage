@@ -4,7 +4,7 @@ const siteConfig = {
   auth: { signup: "https://instalert-c3f7f.web.app", login: "https://instalert-c3f7f.web.app" },
   defaultLanguage: "en",
   videos: {
-    product: "https://youtu.be/opwAZTobsz8?si=LXqgs_V4yF9iSLBD",
+    product: "https://www.youtube.com/watch?v=opwAZTobsz8",
     team: "https://www.youtube.com/watch?v=ZMhPKBR7EF0",
   },
 };
