@@ -7,7 +7,7 @@ const siteConfig = {
   },
   defaultLanguage: "en",
   videos: {
-    product: "https://www.youtube.com/watch?v=nV40EGPt8Aw",
+    product: "https://www.youtube.com/watch?v=opwAZTobsz8",
     team: "https://www.youtube.com/watch?v=ZMhPKBR7EF0",
   },
 };
