@@ -1,54 +1,75 @@
 # InstAlert Landing Page
 
-InstAlert connects local businesses and their authorized staff with tools for coordinating safety information. This repository contains the public website that introduces the service, explains its plans, and routes visitors to the web application.
+![InstAlert](img/instalert-logo.svg)
 
-**Landing Page release:** `v3.0.0`
+InstAlert helps local businesses and their staff coordinate safety information. This repository contains the public landing page that introduces the service, explains its plans, and links visitors to the web application.
 
-## Live services
+**Release:** `v3.0.0` · **Team:** LosIncreiblesCorp
 
-- **Landing Page:** <https://losincreiblescorp.github.io/InstAlert-LandingPage/>
-- **InstAlert Web Application:** <https://instalert-c3f7f.web.app/>
+- **Landing page:** <https://losincreiblescorp.github.io/InstAlert-LandingPage/>
+- **Web application:** <https://instalert-c3f7f.web.app/>
 - **Create an account:** <https://instalert-c3f7f.web.app/sign-up>
 - **Sign in:** <https://instalert-c3f7f.web.app/sign-in>
-- **Backend API documentation:** <https://instalert-backend-yqe9.onrender.com/scalar/>
+- **API documentation:** <https://instalert-backend-yqe9.onrender.com/scalar/>
 - **Support:** <mailto:contact@instalert.com>
 
-## About InstAlert
+## What this repository contains
 
-InstAlert is a web platform for commercial security coordination. Administrators can set up a business, manage staff memberships and invitations, maintain emergency contacts, and manage a subscription. Operational staff can review nearby alerts, submit incident information, use the panic workflow, view maps and risk information, and manage notifications. Administrative and operational dashboards present information relevant to each account.
+The landing page presents InstAlert to business administrators and operational staff. Its sections cover the product, features, testimonials, plans, team, and frequently asked questions. It also provides language and currency controls, product and team videos, and links to the service documents in the footer.
 
-The platform supports account-based access for business administrators and employees. Invitations are tied to their intended recipients and business memberships. Alert and location information is shown to authorized users and recipients needed for the relevant safety-coordination features.
+The landing page is separate from the InstAlert web application and API. Account registration, staff invitations, alerts, maps, notifications, and subscriptions are handled by the linked application and services.
 
-## Website features
+## Features
 
-- Responsive product, company, plan, testimonial, and FAQ sections.
-- English and Spanish content with a saved language preference.
-- Plan cards with a PEN/USD display control.
-- Login and sign-up buttons linked to the InstAlert web application.
-- Product and team video links.
-- Downloadable Help Center, Privacy Notice, and Terms of Service PDFs in the footer.
+- Responsive layouts for desktop and mobile screens.
+- English and Spanish content, with the selected language remembered in the browser when storage is available.
+- Plan prices displayed in PEN or USD.
+- Sign-in and sign-up navigation to the web application.
+- Embedded product and team videos, with copy-link controls.
+- Footer links to the Help Center, Privacy Notice, and Terms of Service PDFs.
 
 ## Technology
 
-The landing page is a static site built with HTML, CSS, and vanilla JavaScript. It uses Lucide icons and does not require a bundler or frontend framework.
+The site uses HTML5, CSS3, and browser JavaScript. Lucide icons are included locally in `scripts/vendor/lucide.min.js`. There is no frontend framework, package installation, build step, or application runtime dependency.
 
-Public links for authentication and videos are maintained in `scripts/site-config.js`. Keep credentials, API secrets, private keys, and payment-provider secrets out of this repository and out of browser-visible configuration.
+## Open locally
 
-## Run locally
+1. Download or clone this repository.
+2. Open the repository folder.
+3. Open `index.html` in a modern web browser.
 
-Open `index.html` in a modern web browser. The page uses relative HTML, CSS, JavaScript, image, and PDF files from this repository; it does not require Python, Node.js, a package manager, a build step, or other application runtime dependencies.
+The page uses relative files from this repository and can be previewed directly in the browser. No backend is needed to view the landing page. Sign-in and sign-up buttons navigate to the hosted web application.
 
-## Repository structure
+## Project structure
 
 ```text
-index.html                  Landing page markup and footer links
-styles/                     Responsive styles and visual components
-scripts/main.js             Language, pricing display, navigation, and CTAs
-scripts/site-config.js      Public application and video links
-img/                        Logo and page images
-docs/                       Supporting project documents
+index.html                  Landing page content and footer links
+styles/main.css             Layout, colors, and responsive styles
+scripts/main.js             Navigation, language, pricing, and video actions
+scripts/pricing.js          Plan prices shown on the landing page
+scripts/site-config.js      Public application and video URLs
+scripts/vendor/lucide.min.js Local icon library
+img/                        Logo, illustrations, and team images
+docs/                       Project documentation
 output/pdf/                 Footer PDFs
+VERSION                     Current landing page release
 ```
+
+## Public configuration
+
+Edit `scripts/site-config.js` to change public links or the default language. Authentication buttons use the `auth.signup` and `auth.login` URLs. Product and team video buttons use `videos.product` and `videos.team`.
+
+Only public URLs belong in this file. Do not add passwords, tokens, API credentials, payment secrets, or other private values to browser-visible code.
+
+The HTML loads scripts in dependency order using `defer`: Lucide, pricing data, site configuration, and then the main page script. Preserve this order when changing `index.html`.
+
+## Plans and language
+
+Plan amounts are maintained in `scripts/pricing.js`; plan descriptions and benefits appear in `index.html`. When changing a plan, keep the displayed price, benefits, and English and Spanish text consistent with the application.
+
+English is the default language. Spanish translations are stored in `data-es`, `data-es-alt`, `data-es-label`, and `data-es-title` attributes. The language selector updates the page text and accessible labels. When adding a translation, attach it to the smallest text element possible so the update does not replace nested icons or links.
+
+The displayed PEN and USD amounts are configured separately. The selector does not convert between currencies in real time.
 
 ## Footer documents
 
@@ -56,12 +77,68 @@ output/pdf/                 Footer PDFs
 - [Privacy Notice](output/pdf/instalert-privacy-policy.pdf)
 - [Terms of Service](output/pdf/instalert-terms-of-service.pdf)
 
-These documents describe InstAlert's accounts, business and staff access, emergency contacts, alerts, maps, notifications, and subscriptions. The Privacy Notice also explains the categories of information and service providers involved in operating the site and application.
+Keep these relative paths and the matching links in the footer synchronized when replacing a document.
 
 ## Deployment
 
-The site is published as static content through GitHub Pages. Keep asset and document links relative to the repository root so they work under the project-site path. Verify the footer PDFs and the sign-in/sign-up destinations after publishing a release.
+This is a static site. Publish the repository root to a static hosting service; no build or `dist/` directory is required. GitHub Pages serves the public landing page at the URL listed above. After publishing, check that images, styles, scripts, PDFs, videos, and sign-in/sign-up destinations load correctly.
 
-## Project contact
+## Manual review checklist
 
-For questions about InstAlert or this website, contact [contact@instalert.com](mailto:contact@instalert.com).
+- Check navigation and the mobile menu.
+- Switch between English and Spanish.
+- Switch between PEN and USD and review the displayed plans.
+- Open the sign-in and sign-up links.
+- Play each video and check its copy-link action.
+- Open all three footer PDFs.
+- Review desktop and mobile layouts, keyboard navigation, and text zoom.
+
+## GitFlow
+
+| Branch | Purpose |
+| --- | --- |
+| `main` | Released versions. |
+| `develop` | Integration branch. |
+| `feature/*` | Product or documentation changes branched from `develop`. |
+| `release/*` | Release preparation; merge into `main` and back into `develop`. |
+| `hotfix/*` | Urgent fixes branched from `main` and integrated into `develop`. |
+
+Start a feature from an up-to-date `develop` branch:
+
+```bash
+git fetch origin
+git switch develop
+git pull --ff-only origin develop
+git switch -c feature/short-description
+```
+
+Use a Conventional Commit message that describes the change, then open a pull request to `develop`:
+
+```bash
+git add <files>
+git diff --cached
+git commit -m "feat(landing): describe the change"
+git push -u origin feature/short-description
+```
+
+The current version is recorded in [`VERSION`](VERSION) and the release tag is `v3.0.0`.
+
+## Related repositories
+
+- [InstAlert web application](https://github.com/LosIncreiblesCorp/Instalert-FrontEnd)
+- [InstAlert backend](https://github.com/LosIncreiblesCorp/Instalert-BackEnd)
+- [Project report](https://github.com/LosIncreiblesCorp/losIncreibles-project-report)
+
+## Team and credits
+
+LosIncreiblesCorp:
+
+- Jean Fabio Noriega Collado
+- Yngrid Nahir Ruiz Villegas
+- José Gustavo Asto Jacome
+- Simon Calderon Ismael Sebastian
+- Sebastián Víctor André Díaz Mendoza
+
+Lucide and other third-party media remain subject to their respective licenses and terms. This repository does not define a general project license; contact the team before redistributing project materials.
+
+For questions about InstAlert or this landing page, email <contact@instalert.com>.
