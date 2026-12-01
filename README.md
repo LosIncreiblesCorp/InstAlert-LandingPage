@@ -2,6 +2,8 @@
 
 InstAlert connects local businesses and their authorized staff with tools for coordinating safety information. This repository contains the public website that introduces the service, explains its plans, and routes visitors to the web application.
 
+**Landing Page release:** `v3.0.0`
+
 ## Live services
 
 - **Landing Page:** <https://losincreiblescorp.github.io/InstAlert-LandingPage/>
