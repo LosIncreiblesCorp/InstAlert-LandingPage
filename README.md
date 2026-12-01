@@ -50,8 +50,7 @@ scripts/pricing.js          Plan prices shown on the landing page
 scripts/site-config.js      Public application and video URLs
 scripts/vendor/lucide.min.js Local icon library
 img/                        Logo, illustrations, and team images
-docs/                       Project documentation
-output/pdf/                 Footer PDFs
+docs/                       Help, privacy, terms, and project documentation PDFs
 VERSION                     Current landing page release
 ```
 
@@ -73,9 +72,9 @@ The displayed PEN and USD amounts are configured separately. The selector does n
 
 ## Footer documents
 
-- [Help Center](output/pdf/instalert-help-center.pdf)
-- [Privacy Notice](output/pdf/instalert-privacy-policy.pdf)
-- [Terms of Service](output/pdf/instalert-terms-of-service.pdf)
+- [Help Center](docs/help-center.pdf)
+- [Privacy Notice](docs/privacy-policy.pdf)
+- [Terms of Service](docs/terms-of-service.pdf)
 
 Keep these relative paths and the matching links in the footer synchronized when replacing a document.
 
